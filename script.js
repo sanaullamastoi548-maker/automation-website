@@ -398,98 +398,6 @@ if (automationForm) {
 
 console.log("✅ AUTO-002 Google Forms & Sheets Ready"); 
 
-/* ===================================
-   AUTO-003
-   REQUEST STATUS TRACKER
-=================================== */
-
-const statusForm = document.getElementById("statusForm");
-const statusResult = document.getElementById("statusResult");
-
-if (statusForm) {
-
-    statusForm.addEventListener("submit", function (e) {
-
-        e.preventDefault();
-
-        statusResult.innerHTML =
-        "⏳ Checking your request status...";
-
-        const formData = new FormData();
-
-        formData.append(
-            "action",
-            "checkStatus"
-        );
-
-        formData.append(
-            "requestId",
-            document.getElementById("requestId").value.trim()
-        );
-
-        fetch(automationURL, {
-
-            method: "POST",
-
-            body: formData
-
-        })
-
-           // اس حصے کو ڈھونڈیں (تقریباً فائل کے آخر میں ہوگا)
-fetch(automationURL, {
-    method: "POST",
-    body: formData
-})
-.then(response => response.json())
-.then(data => {
-
-    if (data.success) {
-        statusResult.innerHTML = `
-            ✅ <b>Request Found</b><br><br>
-            <b>Request ID:</b> ${data.requestId}<br>
-            <b>Status:</b> ${data.status}<br>
-            <b>Service:</b> ${data.service}<br>
-            <b>Date:</b> ${data.date}
-        `;
-
-        // --- یہ نئی لائن یہاں شامل کریں ---
-        document.getElementById("timeline-section").style.display = "block";
-        updateTimeline(data.status); 
-        // ---------------------------------
-
-    } else {
-        statusResult.innerHTML = "❌ Request ID not found.";
-        document.getElementById("timeline-section").style.display = "none";
-    }
-})
-
-
-        .then(response => response.json())
-
-        .then(data => {
-
-            if (data.success) {
-
-                statusResult.innerHTML = `
-                    ✅ <b>Request Found</b><br><br>
-
-                    <b>Request ID:</b> ${data.requestId}<br>
-
-                    <b>Status:</b> ${data.status}<br>
-
-                    <b>Service:</b> ${data.service}<br>
-
-                    <b>Date:</b> ${data.date}
-                `;
-
-            } else {
-
-                statusResult.innerHTML =
-                "❌ Request ID not found.";
-
-            }
-
-        })
 
         .catch(function(error){
 
@@ -505,6 +413,70 @@ fetch(automationURL, {
 }
 
 console.log("✅ AUTO-003 Ready");
+
+/* ===================================
+   AUTO-003
+   REQUEST STATUS TRACKER
+=================================== */
+
+const statusForm = document.getElementById("statusForm");
+const statusResult = document.getElementById("statusResult");
+
+if (statusForm) {
+
+    statusForm.addEventListener("submit", function (e) {
+
+        e.preventDefault();
+
+        statusResult.innerHTML = "⏳ Checking your request status...";
+
+        const formData = new FormData();
+        formData.append("action", "checkStatus");
+        formData.append("requestId", document.getElementById("requestId").value.trim());
+
+        fetch(automationURL, {
+            method: "POST",
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+
+            if (data.success) {
+                // اسٹیٹس رزلٹ دکھائیں
+                statusResult.innerHTML = `
+                    ✅ <b>Request Found</b><br><br>
+                    <b>Request ID:</b> ${data.requestId}<br>
+                    <b>Status:</b> ${data.status}<br>
+                    <b>Service:</b> ${data.service}<br>
+                    <b>Date:</b> ${data.date}
+                `;
+
+                // ٹائم لائن دکھائیں اور اپڈیٹ کریں
+                const timelineSection = document.getElementById("timeline-section");
+                if (timelineSection) {
+                    timelineSection.style.display = "block";
+                    updateTimeline(data.status);
+                }
+
+            } else {
+                statusResult.innerHTML = "❌ Request ID not found.";
+                const timelineSection = document.getElementById("timeline-section");
+                if (timelineSection) {
+                    timelineSection.style.display = "none";
+                }
+            }
+
+        })
+        .catch(function(error){
+            console.error(error);
+            statusResult.innerHTML = "❌ Connection Failed.";
+        });
+
+    });
+
+}
+
+console.log("✅ AUTO-003 & AUTO-005 Ready");
 
 /* ===================================
    AUTO-004
