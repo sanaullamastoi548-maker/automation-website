@@ -654,5 +654,46 @@ body{
 }
 
 /* ===================================
+   AUTO-003
+   REQUEST STATUS TRACKER
+=================================== */
+
+#statusForm{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    margin-top:25px;
+}
+
+#statusForm .tool-input{
+    width:100%;
+    padding:15px 18px;
+    border:2px solid rgba(245,158,11,.25);
+    border-radius:12px;
+    background:rgba(255,255,255,.05);
+    color:#fff;
+    font-size:16px;
+    transition:.3s;
+    box-sizing:border-box;
+}
+
+#statusForm .tool-input:focus{
+    border-color:#f59e0b;
+    box-shadow:0 0 12px rgba(245,158,11,.35);
+    outline:none;
+}
+
+#statusResult{
+    margin-top:20px;
+    padding:18px;
+    border-radius:12px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(245,158,11,.25);
+    color:#fff;
+    line-height:1.8;
+    word-break:break-word;
+}
+
+/* ===================================
    END OF STYLE.CSS
 =================================== */
