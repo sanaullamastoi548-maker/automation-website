@@ -476,3 +476,29 @@ if (statusForm) {
 }
 
 console.log("✅ AUTO-003 Ready");
+
+/* ===================================
+   AUTO-004
+   PROJECT STATUS GUIDE
+=================================== */
+
+window.addEventListener("load", function () {
+
+    console.log("✅ AUTO-004 Ready");
+
+    const guide = document.querySelector("#adminStatusTitle");
+
+    if (guide) {
+
+        guide.style.opacity = "0";
+
+        setTimeout(function () {
+
+            guide.style.transition = "0.8s";
+            guide.style.opacity = "1";
+
+        }, 300);
+
+    }
+
+});
