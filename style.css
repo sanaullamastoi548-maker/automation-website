@@ -695,5 +695,56 @@ body{
 }
 
 /* ===================================
+   AUTO-004
+   PROJECT STATUS GUIDE
+=================================== */
+
+#adminStatusTitle{
+    color:var(--primary-yellow);
+    margin-bottom:15px;
+}
+
+#adminStatusDesc{
+    color:var(--text-gray);
+    margin-bottom:20px;
+    line-height:1.8;
+}
+
+.status-guide{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.status-item{
+    padding:15px;
+    border-radius:12px;
+    background:rgba(255,255,255,.05);
+    border-left:5px solid var(--primary-yellow);
+    line-height:1.8;
+    transition:.3s;
+}
+
+.status-item:hover{
+    transform:translateX(5px);
+}
+
+.status-pending{
+    border-left-color:#facc15;
+}
+
+.status-progress{
+    border-left-color:#3b82f6;
+}
+
+.status-completed{
+    border-left-color:#22c55e;
+}
+
+.status-cancelled{
+    border-left-color:#ef4444;
+}
+
+/* ===================================
    END OF STYLE.CSS
 =================================== */
