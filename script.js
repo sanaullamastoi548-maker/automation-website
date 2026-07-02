@@ -435,6 +435,35 @@ if (statusForm) {
 
         })
 
+           // اس حصے کو ڈھونڈیں (تقریباً فائل کے آخر میں ہوگا)
+fetch(automationURL, {
+    method: "POST",
+    body: formData
+})
+.then(response => response.json())
+.then(data => {
+
+    if (data.success) {
+        statusResult.innerHTML = `
+            ✅ <b>Request Found</b><br><br>
+            <b>Request ID:</b> ${data.requestId}<br>
+            <b>Status:</b> ${data.status}<br>
+            <b>Service:</b> ${data.service}<br>
+            <b>Date:</b> ${data.date}
+        `;
+
+        // --- یہ نئی لائن یہاں شامل کریں ---
+        document.getElementById("timeline-section").style.display = "block";
+        updateTimeline(data.status); 
+        // ---------------------------------
+
+    } else {
+        statusResult.innerHTML = "❌ Request ID not found.";
+        document.getElementById("timeline-section").style.display = "none";
+    }
+})
+
+
         .then(response => response.json())
 
         .then(data => {
@@ -502,3 +531,29 @@ window.addEventListener("load", function () {
     }
 
 });
+
+/* ===================================
+   AUTO-005: TIMELINE LOGIC
+=================================== */
+function updateTimeline(currentStatus) {
+    const steps = ["Received", "Started", "Development", "Testing", "Delivered"];
+    const currentIndex = steps.indexOf(currentStatus);
+
+    steps.forEach((step, index) => {
+        const el = document.getElementById("step-" + step.toLowerCase());
+        if (!el) return; // اگر ایلیمنٹ نہ ملے تو ایرر نہ دے
+        const icon = el.querySelector(".status-icon");
+
+        if (index < currentIndex) {
+            el.className = "step completed";
+            if(icon) icon.innerText = "✅";
+        } else if (index === currentIndex) {
+            el.className = "step ongoing";
+            if(icon) icon.innerText = "🔵";
+        } else {
+            el.className = "step";
+            if(icon) icon.innerText = "⏳";
+        }
+    });
+}
+
