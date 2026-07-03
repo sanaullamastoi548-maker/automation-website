@@ -500,10 +500,7 @@ window.addEventListener("load", function () {
 
         }, 300);
 
-    });
-
     }
-
 
 
 /* ===================================
