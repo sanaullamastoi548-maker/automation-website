@@ -189,3 +189,60 @@ function loadRequests(){
     });
 
 }
+
+// ==========================================
+// AUTO-008
+// CHANGE STATUS
+// ==========================================
+
+function changeStatus(requestId) {
+
+    const newStatus = prompt(
+        "Enter New Status:\n\nPending\nStarted\nDevelopment\nTesting\nDelivered\nCancelled"
+    );
+
+    if (!newStatus) return;
+
+    fetch(apiURL, {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+
+        body:
+            "action=updateStatus" +
+            "&requestId=" + encodeURIComponent(requestId) +
+            "&status=" + encodeURIComponent(newStatus)
+
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        if (data.success) {
+
+            alert("✅ Status Updated Successfully");
+
+            loadDashboard();
+            loadRequests();
+
+        } else {
+
+            alert("❌ Update Failed");
+
+        }
+
+    })
+
+    .catch(error => {
+
+        console.log(error);
+
+        alert("Server Error");
+
+    });
+
+}
