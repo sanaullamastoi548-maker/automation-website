@@ -105,3 +105,13 @@ window.addEventListener("load",function(){
     loadDashboard();
 
 });
+
+/* ==========================================
+   AUTO REFRESH DASHBOARD
+========================================== */
+
+setInterval(function(){
+
+    loadDashboard();
+
+},10000);
