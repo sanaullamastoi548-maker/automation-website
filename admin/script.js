@@ -194,50 +194,31 @@ function loadRequests(){
 // ==========================================
 
 function changeStatus(requestId) {
+    // یوزر سے نیا اسٹیٹس پوچھیں
+    const newStatus = prompt("Enter new status (Pending, Started, Development, Testing, Delivered, Cancelled):");
+    
+    if (!newStatus) return; // اگر کچھ نہ لکھا تو رک جائے
 
-    alert("Edit Button Working");
-    return;
-
-}
-
-    fetch("https://script.google.com/macros/s/AKfycbwytgOvmmnEtRp_BTF6_O6N4YlVbUl0yVsuRboVdtzM8xrJga5IEHVF7i9BuzUlhwtQ/exec", {
-
+    // اب fetch اسی فنکشن کے اندر ہے، یہ ٹھیک کام کرے گا
+    fetch(apiURL, {
         method: "POST",
-
         headers: {
             "Content-Type": "application/x-www-form-urlencoded"
         },
-
-        body:
-            "action=updateStatus" +
-            "&requestId=" + encodeURIComponent(requestId) +
-            "&status=" + encodeURIComponent(newStatus)
-
+        body: "action=updateStatus&requestId=" + encodeURIComponent(requestId) + "&status=" + encodeURIComponent(newStatus)
     })
-
     .then(response => response.json())
-
     .then(data => {
-
         if (data.success) {
-
             alert("✅ Status Updated Successfully");
-
-            loadDashboard();
-            loadRequests();
-
+            loadDashboard(); // ڈیٹا دوبارہ لوڈ کریں
+            loadRequests();  // ٹیبل دوبارہ لوڈ کریں
         } else {
-
             alert("❌ Update Failed");
-
         }
-
     })
-
     .catch(error => {
-
-        console.log(error);
-
+        console.error(error);
         alert("❌ Server Error");
-
     });
+}
