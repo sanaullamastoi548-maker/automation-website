@@ -11,8 +11,7 @@ console.log("🚀 Admin Dashboard Loaded");
 ========================================== */
 
 const apiURL =
-"https://YOUR_WEB_APP_URL_HERE";
-
+"https://script.google.com/macros/s/AKfycbwytgOvmmnEtRp_BTF6_O6N4YlVbUl0yVsuRboVdtzM8xrJga5IEHVF7i9BuzUlhwtQ/exec";
 /* ==========================================
    DASHBOARD ELEMENTS
 ========================================== */
@@ -41,12 +40,16 @@ document.getElementById("cancelledCount");
 /* ==========================================
    LOAD DASHBOARD
 ========================================== */
-
 window.addEventListener("load",function(){
 
     console.log("✅ Dashboard Ready");
 
+    loadDashboard();
+
+    loadRequests();
+
 });
+
 
 /* ==========================================
    LOAD DASHBOARD DATA
@@ -97,16 +100,6 @@ function loadDashboard(){
 }
 
 /* ==========================================
-   AUTO LOAD
-========================================== */
-
-window.addEventListener("load",function(){
-
-    loadDashboard();
-
-});
-
-/* ==========================================
    AUTO REFRESH DASHBOARD
 ========================================== */
 
@@ -114,8 +107,9 @@ setInterval(function(){
 
     loadDashboard();
 
-},10000);
+    loadRequests();
 
+},10000);
 
 /* ==========================================
 AUTO-007
