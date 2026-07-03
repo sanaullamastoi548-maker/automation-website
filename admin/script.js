@@ -201,7 +201,7 @@ function changeStatus(requestId) {
 
     if (!newStatus) return;
 
-    fetch(apiURL, {
+    fetch("https://script.google.com/macros/s/AKfycbwytgOvmmnEtRp_BTF6_O6N4YlVbUl0yVsuRboVdtzM8xrJga5IEHVF7i9BuzUlhwtQ/exec", {
 
         method: "POST",
 
@@ -239,8 +239,6 @@ function changeStatus(requestId) {
 
         console.log(error);
 
-        alert("Server Error");
+        alert("❌ Server Error");
 
     });
-
-}
