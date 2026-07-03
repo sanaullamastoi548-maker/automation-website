@@ -473,30 +473,71 @@ window.addEventListener("load", function () {
 /* ===================================
    AUTO-005: TIMELINE LOGIC (UPDATED)
 =================================== */
-function updateTimeline(currentStatus) {
-    // اگر شیٹ سے "Pending" آئے تو اسے "Received" سمجھو
-    let status = currentStatus;
-    if (status === "Pending") {
-        status = "Received";
-    }
 
-    const steps = ["Received", "Started", "Development", "Testing", "Delivered"];
-    const currentIndex = steps.indexOf(status);
+function updateTimeline(currentStatus) {
+
+    const statusMap = {
+        "Pending": 0,
+        "Received": 0,
+        "Started": 1,
+        "Development": 2,
+        "Testing": 3,
+        "Delivered": 4,
+        "Completed": 4
+    };
+
+    const currentIndex = statusMap[currentStatus];
+
+    const steps = [
+        "received",
+        "started",
+        "development",
+        "testing",
+        "delivered"
+    ];
 
     steps.forEach((step, index) => {
-        const el = document.getElementById("step-" + step.toLowerCase());
-        if (!el) return; 
+
+        const el = document.getElementById("step-" + step);
+
+        if (!el) return;
+
         const icon = el.querySelector(".status-icon");
 
-        if (index < currentIndex) {
-            el.className = "step completed";
-            if(icon) icon.innerText = "✅";
-        } else if (index === currentIndex) {
-            el.className = "step ongoing";
-            if(icon) icon.innerText = "🔵";
-        } else {
+        if (currentStatus === "Cancelled") {
+
             el.className = "step";
-            if(icon) icon.innerText = "⏳";
+
+            if (icon) icon.innerText = "❌";
+
+            return;
+
         }
+
+        if (index < currentIndex) {
+
+            el.className = "step completed";
+
+            if (icon) icon.innerText = "✅";
+
+        }
+
+        else if (index === currentIndex) {
+
+            el.className = "step ongoing";
+
+            if (icon) icon.innerText = "🔵";
+
+        }
+
+        else {
+
+            el.className = "step";
+
+            if (icon) icon.innerText = "⏳";
+
+        }
+
     });
+
 }
