@@ -166,11 +166,9 @@ function loadRequests(){
 
                 <td>
 
-                    <button class="action-btn">
-
-                        ✏ Edit
-
-                    </button>
+                    <button class="action-btn" onclick="changeStatus('${item.requestId}')">
+              ✏ Edit
+             </button>
 
                 </td>
 
