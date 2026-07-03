@@ -190,6 +190,7 @@ document.querySelectorAll(".tool-btn").forEach(function(btn){
     });
 
 });
+}
 
 // Clear AUTO-001 Result After 10 Seconds
 
@@ -467,8 +468,6 @@ window.addEventListener("load", function () {
             guide.style.opacity = "1";
         }, 300);
     }
-}); // یہ بریکٹ یہاں بند ہونا چاہیے تھا
-
 
 /* ===================================
    AUTO-005: TIMELINE LOGIC (UPDATED)
