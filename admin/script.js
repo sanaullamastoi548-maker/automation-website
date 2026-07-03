@@ -195,11 +195,10 @@ function loadRequests(){
 
 function changeStatus(requestId) {
 
-    const newStatus = prompt(
-        "Enter New Status:\n\nPending\nStarted\nDevelopment\nTesting\nDelivered\nCancelled"
-    );
+    alert("Edit Button Working");
+    return;
 
-    if (!newStatus) return;
+}
 
     fetch("https://script.google.com/macros/s/AKfycbwytgOvmmnEtRp_BTF6_O6N4YlVbUl0yVsuRboVdtzM8xrJga5IEHVF7i9BuzUlhwtQ/exec", {
 
