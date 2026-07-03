@@ -190,7 +190,7 @@ document.querySelectorAll(".tool-btn").forEach(function(btn){
     });
 
 });
-}
+
 
 // Clear AUTO-001 Result After 10 Seconds
 
@@ -499,3 +499,8 @@ function updateTimeline(currentStatus) {
         }
     });
 }
+
+
+    } // updateTimeline ختم
+
+     }); // window load ختم   
