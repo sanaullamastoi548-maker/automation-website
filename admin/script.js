@@ -115,3 +115,83 @@ setInterval(function(){
     loadDashboard();
 
 },10000);
+
+
+/* ==========================================
+AUTO-007
+LOAD REQUESTS TABLE
+========================================== */
+
+function loadRequests(){
+
+    fetch(apiURL + "?action=getRequests")
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        if(!data.success){
+
+            return;
+
+        }
+
+        const tbody = document.getElementById("requestsBody");
+
+        tbody.innerHTML = "";
+
+        data.requests.forEach(function(item){
+
+            let statusClass = item.status.toLowerCase();
+
+            if(item.status === "Received"){
+                statusClass = "pending";
+            }
+
+            tbody.innerHTML += `
+
+            <tr>
+
+                <td>${item.requestId}</td>
+
+                <td>${item.client}</td>
+
+                <td>${item.service}</td>
+
+                <td>
+
+                    <span class="status-badge ${statusClass}">
+
+                        ${item.status}
+
+                    </span>
+
+                </td>
+
+                <td>${item.date}</td>
+
+                <td>
+
+                    <button class="action-btn">
+
+                        ✏ Edit
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+            `;
+
+        });
+
+    })
+
+    .catch(function(error){
+
+        console.log(error);
+
+    });
+
+}
