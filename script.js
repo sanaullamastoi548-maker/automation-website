@@ -399,85 +399,54 @@ if (automationForm) {
 console.log("✅ AUTO-002 Google Forms & Sheets Ready"); 
 
 
-        .catch(function(error){
-
-            console.error(error);
-
-            statusResult.innerHTML =
-            "❌ Connection Failed.";
-
-        });
-
-    });
-
-}
-
-console.log("✅ AUTO-003 Ready");
-
 /* ===================================
-   AUTO-003
-   REQUEST STATUS TRACKER
+   AUTO-003 (صحیح کوڈ)
 =================================== */
-
+// اس لائن کو AUTO-003 کے شروع میں شامل کر لیں:
 const statusForm = document.getElementById("statusForm");
 const statusResult = document.getElementById("statusResult");
 
 if (statusForm) {
-
     statusForm.addEventListener("submit", function (e) {
-
         e.preventDefault();
-
         statusResult.innerHTML = "⏳ Checking your request status...";
 
         const formData = new FormData();
         formData.append("action", "checkStatus");
         formData.append("requestId", document.getElementById("requestId").value.trim());
 
-        fetch(automationURL, {
-            method: "POST",
-            body: formData
-        })
-        .then(response => response.json())
-        .then(data => {
+        fetch(automationURL, { method: "POST", body: formData })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    statusResult.innerHTML = `
+                        ✅ <b>Request Found</b><br><br>
+                        <b>Request ID:</b> ${data.requestId}<br>
+                        <b>Status:</b> ${data.status}<br>
+                        <b>Service:</b> ${data.service}<br>
+                        <b>Date:</b> ${data.date}
+                    `;
+                    
+                    // --- یہ لائن لازمی شامل کریں ---
+                    const timelineSection = document.getElementById("timeline-section");
+                    if (timelineSection) {
+                        timelineSection.style.display = "block"; // ٹائم لائن دکھائیں
+                        updateTimeline(data.status); // ٹائم لائن کو اپڈیٹ کریں
+                    }
 
-            if (data.success) {
-                // اسٹیٹس رزلٹ دکھائیں
-                statusResult.innerHTML = `
-                    ✅ <b>Request Found</b><br><br>
-                    <b>Request ID:</b> ${data.requestId}<br>
-                    <b>Status:</b> ${data.status}<br>
-                    <b>Service:</b> ${data.service}<br>
-                    <b>Date:</b> ${data.date}
-                `;
-
-                // ٹائم لائن دکھائیں اور اپڈیٹ کریں
-                const timelineSection = document.getElementById("timeline-section");
-                if (timelineSection) {
-                    timelineSection.style.display = "block";
-                    updateTimeline(data.status);
+                } else {
+                    statusResult.innerHTML = "❌ Request ID not found.";
+                    // اگر ریکویسٹ نہ ملے تو ٹائم لائن چھپا دیں
+                    const timelineSection = document.getElementById("timeline-section");
+                    if (timelineSection) timelineSection.style.display = "none";
                 }
-
-            } else {
-                statusResult.innerHTML = "❌ Request ID not found.";
-                const timelineSection = document.getElementById("timeline-section");
-                if (timelineSection) {
-                    timelineSection.style.display = "none";
-                }
-            }
-
-        })
-        .catch(function(error){
-            console.error(error);
-            statusResult.innerHTML = "❌ Connection Failed.";
-        });
-
+            })
+            .catch(function(error){
+                console.error(error);
+                statusResult.innerHTML = "❌ Connection Failed.";
+            });
     });
-
 }
-
-console.log("✅ AUTO-003 & AUTO-005 Ready");
-
 
 /* ===================================
    AUTO-004
@@ -531,4 +500,3 @@ function updateTimeline(currentStatus) {
         }
     });
 }
-
