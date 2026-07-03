@@ -486,7 +486,7 @@ function updateTimeline(currentStatus) {
         "Completed": 4
     };
 
-    const currentIndex = statusMap[currentStatus];
+    const currentIndex = statusMap[currentStatus] ?? 0;
 
     const steps = [
         "received",
