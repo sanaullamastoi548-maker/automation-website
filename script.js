@@ -504,16 +504,23 @@ window.addEventListener("load", function () {
 
 });
 
+
 /* ===================================
-   AUTO-005: TIMELINE LOGIC
+   AUTO-005: TIMELINE LOGIC (UPDATED)
 =================================== */
 function updateTimeline(currentStatus) {
+    // اگر شیٹ سے "Pending" آئے تو اسے "Received" سمجھو
+    let status = currentStatus;
+    if (status === "Pending") {
+        status = "Received";
+    }
+
     const steps = ["Received", "Started", "Development", "Testing", "Delivered"];
-    const currentIndex = steps.indexOf(currentStatus);
+    const currentIndex = steps.indexOf(status);
 
     steps.forEach((step, index) => {
         const el = document.getElementById("step-" + step.toLowerCase());
-        if (!el) return; // اگر ایلیمنٹ نہ ملے تو ایرر نہ دے
+        if (!el) return; 
         const icon = el.querySelector(".status-icon");
 
         if (index < currentIndex) {
