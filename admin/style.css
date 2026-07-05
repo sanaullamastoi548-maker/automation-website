@@ -407,3 +407,7 @@ transition:.3s;
 background:#2563eb;
 
 }
+
+body{
+    background:red !important;
+}
